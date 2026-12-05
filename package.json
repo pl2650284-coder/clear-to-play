@@ -1,0 +1,19 @@
+{
+  "name": "focusgate",
+  "version": "1.0.0",
+  "description": "律门 (FocusGate) - 极简自律游戏门禁小组件",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "tauri": "tauri"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2.2.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.7"
+  }
+}

@@ -1,0 +1,1037 @@
+/* Authentic Google Tasks (Material Design 3) Light & Dark Palette */
+:root,
+[data-theme="light"] {
+  --bg-card: #ffffff;
+  --surface-composer: #f0f4f9;
+  --surface-soft: #f0f4f9;
+  --surface-hover: #f1f3f4;
+  --surface-popover: #ffffff;
+  --surface-input: #ffffff;
+  --shadow-card: 0 8px 28px rgba(60, 64, 67, 0.16), 0 2px 6px rgba(60, 64, 67, 0.08);
+  --shadow-popover: 0 6px 20px rgba(60, 64, 67, 0.18), 0 1px 4px rgba(60, 64, 67, 0.1);
+
+  --text-primary: #1f1f1f;
+  --text-secondary: #444746;
+  --text-muted: #747775;
+
+  --google-blue: #0b57d0;
+  --google-blue-hover: rgba(11, 87, 208, 0.08);
+  --google-blue-soft: #d3e3fd;
+  --google-blue-on-soft: #041e49;
+
+  --accent-must: #b3261e;
+  --accent-must-soft: rgba(179, 38, 30, 0.1);
+  --accent-points: #0b57d0;
+  --accent-emerald: #146c2e;
+  --accent-emerald-soft: rgba(20, 108, 46, 0.1);
+  --accent-danger: #b3261e;
+  --accent-danger-soft: rgba(179, 38, 30, 0.1);
+
+  --chip-border: #c4c7c5;
+  --chip-bg: #ffffff;
+  --check-ring: #444746;
+  --check-ring-must: #0b57d0;
+  --scrollbar: rgba(60, 64, 67, 0.22);
+}
+
+[data-theme="dark"] {
+  --bg-card: #1f1f1f;
+  --surface-composer: #28292a;
+  --surface-soft: #28292a;
+  --surface-hover: #303134;
+  --surface-popover: #2b2c2e;
+  --surface-input: #1f1f1f;
+  --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.55);
+  --shadow-popover: 0 8px 24px rgba(0, 0, 0, 0.52);
+
+  --text-primary: #e3e3e3;
+  --text-secondary: #c4c7c5;
+  --text-muted: #8e918f;
+
+  --google-blue: #a8c7fa;
+  --google-blue-hover: rgba(168, 199, 250, 0.1);
+  --google-blue-soft: #004a77;
+  --google-blue-on-soft: #c2e7ff;
+
+  --accent-must: #f2b8b5;
+  --accent-must-soft: rgba(242, 184, 181, 0.14);
+  --accent-points: #a8c7fa;
+  --accent-emerald: #6dd58c;
+  --accent-emerald-soft: rgba(109, 213, 140, 0.14);
+  --accent-danger: #f2b8b5;
+  --accent-danger-soft: rgba(242, 184, 181, 0.14);
+
+  --chip-border: #5e5e5e;
+  --chip-bg: transparent;
+  --check-ring: #c4c7c5;
+  --check-ring-must: #a8c7fa;
+  --scrollbar: rgba(255, 255, 255, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: "Google Sans", "Roboto", "PingFang SC", "Microsoft YaHei UI", "Segoe UI", system-ui, sans-serif;
+  font-size: 14px;
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+}
+
+#app {
+  width: 100%;
+  height: 100%;
+  padding: 10px;
+  display: flex;
+  position: relative;
+}
+
+/* Invisible 8-direction native resize handles around the borderless card */
+.resize-handle {
+  position: absolute;
+  z-index: 40;
+}
+
+.resize-n { top: 4px; left: 16px; right: 16px; height: 7px; cursor: ns-resize; }
+.resize-s { bottom: 4px; left: 16px; right: 16px; height: 7px; cursor: ns-resize; }
+.resize-w { left: 4px; top: 16px; bottom: 16px; width: 7px; cursor: ew-resize; }
+.resize-e { right: 4px; top: 16px; bottom: 16px; width: 7px; cursor: ew-resize; }
+.resize-nw { top: 4px; left: 4px; width: 12px; height: 12px; cursor: nwse-resize; }
+.resize-ne { top: 4px; right: 4px; width: 12px; height: 12px; cursor: nesw-resize; }
+.resize-sw { bottom: 4px; left: 4px; width: 12px; height: 12px; cursor: nesw-resize; }
+.resize-se { bottom: 4px; right: 4px; width: 12px; height: 12px; cursor: nwse-resize; }
+
+.card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-card);
+  border: none;
+  border-radius: 16px;
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  position: relative;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+/* Google Tasks Top Header + Window Controls */
+.window-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px 2px 20px;
+  flex-shrink: 0;
+}
+
+.win-left {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.drag-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  height: 26px;
+  cursor: grab;
+  min-width: 0;
+}
+
+.drag-area:active {
+  cursor: grabbing;
+}
+
+.points-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--accent-points);
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.points-badge.pulse-gain {
+  transform: scale(1.14);
+  color: var(--accent-emerald);
+}
+
+.points-badge.pulse-spend {
+  transform: scale(0.94);
+  color: var(--accent-danger);
+}
+
+.win-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.win-btn {
+  width: 26px;
+  height: 26px;
+  border: none;
+  outline: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.win-btn:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.win-btn.active {
+  background: var(--google-blue-hover);
+  color: var(--google-blue);
+}
+
+.win-btn-pin svg {
+  transform: rotate(30deg);
+  transition: transform 0.16s cubic-bezier(0.2, 0, 0, 1);
+}
+
+.win-btn-pin.active svg {
+  transform: rotate(0deg);
+}
+
+.win-btn.close:hover {
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+}
+
+/* Google Tasks "添加任务" Idle Action Row (matches exact row rhythm of .task-row) */
+.add-trigger-wrap {
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.add-trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  padding: 9px 16px 9px 19px;
+  border: none;
+  outline: none;
+  border-radius: 0;
+  background: transparent;
+  color: var(--google-blue);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.14s ease;
+}
+
+.add-trigger:hover {
+  background: var(--google-blue-hover);
+}
+
+.add-trigger svg {
+  flex-shrink: 0;
+}
+
+/* Google Tasks Silky 3-Row Inline Composer (Monotonic MD3 Accordion, zero bounce) */
+.composer-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  flex-shrink: 0;
+  pointer-events: none;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 160ms ease;
+}
+
+.composer-shell.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.composer-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.composer {
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 12px 18px 12px 20px;
+  background: var(--surface-composer);
+}
+
+.composer-circle {
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 50%;
+  border: 1.6px solid var(--check-ring);
+  flex-shrink: 0;
+}
+
+.composer-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+/* Row 1: Title */
+.task-input {
+  width: 100%;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.task-input::placeholder {
+  color: var(--text-muted);
+}
+
+/* Row 2: Task Category + Weight */
+.composer-meta-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  color: var(--text-secondary);
+}
+
+.priority-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: transparent;
+  border: none;
+  color: var(--text-secondary);
+  padding: 0;
+  font-size: 12.5px;
+  font-family: inherit;
+  cursor: pointer;
+}
+
+.priority-toggle:hover {
+  color: var(--text-primary);
+}
+
+.priority-toggle.is-must {
+  color: var(--google-blue);
+  font-weight: 500;
+}
+
+.priority-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.weight-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  color: var(--text-muted);
+}
+
+.weight-label {
+  font-size: 12px;
+  margin-right: 4px;
+}
+
+.weight-pill {
+  position: relative;
+  min-width: 20px;
+  height: 20px;
+  border: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  font-family: inherit;
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+}
+
+.weight-pill:hover {
+  color: var(--text-primary);
+}
+
+.weight-pill.active {
+  color: var(--google-blue);
+  font-weight: 600;
+}
+
+.weight-pill.active::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  right: 5px;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--google-blue);
+}
+
+/* Row 3: Google Tasks Date/Time Chips (今天 / 明天 / 时钟) */
+.composer-time-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.time-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 28px;
+  padding: 0 12px;
+  border-radius: 14px;
+  border: 1px solid var(--chip-border);
+  background: var(--chip-bg);
+  color: var(--text-secondary);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, color 0.12s ease, border-color 0.12s ease;
+}
+
+.time-chip:hover {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+.time-chip.icon-only {
+  padding: 0 10px;
+}
+
+.time-chip.active {
+  background: var(--google-blue-soft);
+  color: var(--google-blue-on-soft);
+  border-color: transparent;
+}
+
+.chip-clear {
+  margin-left: 2px;
+  font-size: 13px;
+  line-height: 1;
+  opacity: 0.75;
+}
+
+/* Custom Date + Time Smooth Inline Sub-Panel */
+.custom-time-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 160ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.custom-time-shell.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.custom-time-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.custom-time-panel {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-card);
+  box-shadow: var(--shadow-popover);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.dt-inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dt-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  border-radius: 6px;
+  background: var(--surface-soft);
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12px;
+  padding: 5px 7px;
+  outline: none;
+}
+
+.dt-presets {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+}
+
+.dt-preset-group {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dt-preset {
+  border: none;
+  background: transparent;
+  color: var(--google-blue);
+  font-family: inherit;
+  font-size: 11.5px;
+  padding: 2px 4px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.dt-preset:hover {
+  background: var(--google-blue-hover);
+}
+
+.dt-apply {
+  border: none;
+  background: var(--google-blue);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 12px;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .dt-apply {
+  color: #062e6f;
+}
+
+/* Quiet Interception / Error Banner */
+.banner {
+  margin: 4px 14px 4px;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.banner.hidden {
+  display: none;
+}
+
+.banner.intercept,
+.banner.error {
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+}
+
+/* Task List */
+.task-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 0 12px;
+}
+
+.task-list::-webkit-scrollbar {
+  width: 5px;
+}
+
+.task-list::-webkit-scrollbar-thumb {
+  background: var(--scrollbar);
+  border-radius: 5px;
+}
+
+.empty-state {
+  height: 100%;
+  min-height: 140px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+.task-wrap {
+  margin-bottom: 0;
+  transition: background 0.16s ease;
+}
+
+.task-wrap.expanded {
+  background: var(--surface-composer);
+  padding-bottom: 4px;
+}
+
+.task-wrap.expanded .task-row:hover {
+  background: transparent;
+}
+
+.task-row {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  padding: 9px 16px 9px 20px;
+  transition: background 0.12s ease;
+}
+
+.task-row:hover {
+  background: var(--surface-hover);
+}
+
+.task-row.skipped {
+  opacity: 0.48;
+}
+
+.task-row.scheduled {
+  opacity: 0.86;
+}
+
+.check-btn {
+  width: 18px;
+  height: 18px;
+  margin-top: 1px;
+  border-radius: 50%;
+  border: 1.6px solid var(--check-ring);
+  outline: none;
+  background: transparent;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: border-color 0.14s ease, background 0.14s ease;
+}
+
+.task-row.must:not(.scheduled):not(.skipped) .check-btn {
+  border-color: var(--check-ring-must);
+}
+
+.check-btn:hover,
+.check-btn.open {
+  border-color: var(--google-blue);
+  background: var(--google-blue-hover);
+}
+
+.task-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.task-title {
+  font-size: 14px;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.task-row.must:not(.skipped) .task-title {
+  color: var(--google-blue);
+}
+
+.task-subrow {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* Google Tasks Blue Clock Date Pill */
+.schedule-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 12px;
+  border: 1px solid var(--chip-border);
+  color: var(--google-blue);
+  font-size: 11.5px;
+  font-weight: 500;
+  line-height: 1;
+}
+
+.schedule-chip.muted {
+  color: var(--text-muted);
+}
+
+.task-meta {
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.task-actions {
+  flex-shrink: 0;
+  position: relative;
+  height: 20px;
+  min-width: 28px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.task-badges {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 5px;
+  transition: opacity 0.12s ease;
+}
+
+.task-row:hover .task-actions.has-hover .task-badges {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.hover-actions-group {
+  position: absolute;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  padding-left: 14px;
+  background: linear-gradient(90deg, transparent 0%, var(--surface-hover) 22%);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.12s ease;
+}
+
+.task-row:hover .hover-actions-group {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.weight-tag {
+  font-size: 12px;
+  line-height: 20px;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.task-row.must .weight-tag {
+  color: var(--google-blue);
+}
+
+.hover-action {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 20px;
+  font-family: inherit;
+  height: 20px;
+  padding: 0;
+  border-radius: 10px;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.hover-action.skip-btn,
+.hover-action.del-btn {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+}
+
+.hover-action.skip-btn:last-child,
+.hover-action.del-btn:last-child {
+  margin-right: -4px;
+}
+
+.hover-action.skip-btn:hover:not(:disabled) {
+  background: var(--google-blue-hover);
+  color: var(--google-blue);
+}
+
+.hover-action.skip-btn:disabled {
+  opacity: 0.36;
+  cursor: not-allowed;
+}
+
+.hover-action.del-btn:hover {
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+}
+
+/* Google Tasks Seamless Full-Bleed Inline Expanded Verification / Void */
+.expand-shell {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 200ms cubic-bezier(0.2, 0, 0, 1),
+    opacity 150ms ease;
+}
+
+.expand-shell.open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.expand-inner {
+  overflow: hidden;
+  min-height: 0;
+}
+
+.inline-expand {
+  padding: 0 16px 8px 51px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.inline-note-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.inline-note-icon {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-muted);
+  flex-shrink: 0;
+}
+
+.inline-expand.danger .inline-note-icon {
+  color: var(--accent-danger);
+}
+
+.inline-note-input {
+  flex: 1;
+  min-width: 0;
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.4;
+  padding: 2px 0;
+}
+
+.inline-note-input::placeholder {
+  color: var(--text-muted);
+}
+
+.inline-note-input.shake {
+  animation: shake 0.24s ease;
+}
+
+.inline-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.inline-chip-slot {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+}
+
+.inline-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 26px;
+  padding: 0 10px;
+  border-radius: 13px;
+  border: 1px solid var(--chip-border);
+  outline: none;
+  background: var(--chip-bg);
+  color: var(--google-blue);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.12s ease, border-color 0.12s ease;
+}
+
+.inline-chip:hover:not(:disabled) {
+  background: var(--google-blue-hover);
+}
+
+.inline-chip:disabled {
+  opacity: 0.55;
+  cursor: default;
+}
+
+.inline-chip.attached {
+  padding: 0 6px 0 4px;
+  background: var(--chip-bg);
+  border-color: var(--chip-border);
+  cursor: default;
+}
+
+.chip-thumb {
+  width: 22px;
+  height: 18px;
+  object-fit: cover;
+  border-radius: 9px;
+}
+
+.chip-x {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 14px;
+  line-height: 1;
+  padding: 0 3px;
+  cursor: pointer;
+}
+
+.chip-x:hover {
+  color: var(--text-primary);
+}
+
+.inline-err {
+  font-size: 11.5px;
+  color: var(--accent-danger);
+  line-height: 1.3;
+}
+
+.inline-err.empty {
+  display: none;
+}
+
+.inline-err-inline {
+  font-size: 11.5px;
+  color: var(--accent-danger);
+  flex: 1;
+  min-width: 0;
+}
+
+.drawer-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.btn-ghost {
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text-secondary);
+  font-size: 12px;
+  font-family: inherit;
+  height: 26px;
+  padding: 0 8px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.btn-ghost:hover {
+  background: var(--surface-hover);
+}
+
+.btn-confirm {
+  border: none;
+  outline: none;
+  background: var(--google-blue);
+  color: #ffffff;
+  font-weight: 500;
+  font-size: 12px;
+  font-family: inherit;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+[data-theme="dark"] .btn-confirm {
+  color: #062e6f;
+}
+
+.btn-confirm:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.btn-hold-void {
+  position: relative;
+  overflow: hidden;
+  border: none;
+  outline: none;
+  background: var(--accent-danger-soft);
+  color: var(--accent-danger);
+  font-size: 12px;
+  font-weight: 500;
+  font-family: inherit;
+  height: 26px;
+  padding: 0 11px;
+  border-radius: 13px;
+  cursor: pointer;
+}
+
+.btn-hold-void .hold-fill {
+  position: absolute;
+  inset: 0;
+  width: 0%;
+  background: rgba(179, 38, 30, 0.3);
+  pointer-events: none;
+  transition: width 0.05s linear;
+}
+
+.btn-hold-void span {
+  position: relative;
+  z-index: 1;
+}
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-3px); }
+  75% { transform: translateX(3px); }
+}
