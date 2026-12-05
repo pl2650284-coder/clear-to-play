@@ -1,9 +1,14 @@
 [package]
 name = "focusgate"
 version = "1.0.0"
-description = "律门 (FocusGate) — 极简桌面自律游戏门禁小组件"
-authors = ["FocusGate"]
+description = "Clear — 极简桌面自律游戏门禁小组件"
+authors = ["Clear"]
 edition = "2021"
+default-run = "Clear"
+
+[[bin]]
+name = "Clear"
+path = "src/main.rs"
 
 [lib]
 name = "focusgate_lib"

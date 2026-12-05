@@ -55,16 +55,18 @@ pub fn run() {
             tray::setup_tray(&handle, Arc::clone(&state_for_setup))?;
 
             // Optional built-in global shortcut (disabled by default when hotkey == "" for AHK users)
-            let (configured_hotkey, always_on_top) = state_for_setup
+            let (configured_hotkey, always_on_top, auto_start) = state_for_setup
                 .config
                 .lock()
                 .map(|c| {
                     (
                         c.config.general.hotkey.trim().to_string(),
                         c.config.general.always_on_top,
+                        c.config.general.auto_start,
                     )
                 })
                 .unwrap_or_default();
+            sync_windows_autostart(auto_start);
             if !configured_hotkey.is_empty() {
                 let _ = app.global_shortcut().register(configured_hotkey.as_str());
             }
@@ -124,3 +126,36 @@ pub fn run() {
         .run(tauri::generate_context!())
         .expect("运行 Clear 失败");
 }
+
+#[cfg(windows)]
+fn sync_windows_autostart(enabled: bool) {
+    use std::os::windows::process::CommandExt;
+    use std::process::Command;
+
+    const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+    const RUN_KEY: &str = r"HKCU\Software\Microsoft\Windows\CurrentVersion\Run";
+    const VALUE_NAME: &str = "Clear";
+
+    // Never register debug dev binaries into Windows startup
+    if cfg!(debug_assertions) {
+        return;
+    }
+
+    if enabled {
+        if let Ok(exe) = std::env::current_exe() {
+            let cmd = format!("\"{}\" --silent", exe.to_string_lossy());
+            let _ = Command::new("reg.exe")
+                .args(["add", RUN_KEY, "/v", VALUE_NAME, "/t", "REG_SZ", "/d", &cmd, "/f"])
+                .creation_flags(CREATE_NO_WINDOW)
+                .status();
+        }
+    } else {
+        let _ = Command::new("reg.exe")
+            .args(["delete", RUN_KEY, "/v", VALUE_NAME, "/f"])
+            .creation_flags(CREATE_NO_WINDOW)
+            .status();
+    }
+}
+
+#[cfg(not(windows))]
+fn sync_windows_autostart(_enabled: bool) {}

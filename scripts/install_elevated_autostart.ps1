@@ -13,7 +13,7 @@
 #>
 param(
     [switch]$Uninstall,
-    [string]$ExePath = (Join-Path $PSScriptRoot "..\src-tauri\target\release\focusgate.exe")
+    [string]$ExePath = (Join-Path $PSScriptRoot "..\src-tauri\target\release\Clear.exe")
 )
 
 $ErrorActionPreference = "Stop"

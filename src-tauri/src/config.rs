@@ -62,7 +62,7 @@ impl Default for AppConfig {
 impl Default for GeneralConfig {
     fn default() -> Self {
         Self {
-            auto_start: false,
+            auto_start: true,
             grace_window_seconds: 60,
             day_reset_hour: 4,
             hotkey: String::new(),
@@ -112,7 +112,7 @@ pub const DEFAULT_CONFIG_TOML: &str = r#"# Clear 配置文件
 # 修改保存后会自动热重载，也可在托盘右键菜单点击「重新加载配置」
 
 [general]
-auto_start = false
+auto_start = true
 grace_window_seconds = 60          # 创建必做任务后的防手误宽限秒数（超时自动锁定）
 day_reset_hour = 4                 # 日切时间（默认凌晨 04:00，避免 23:50 豁免后 00:01 被拦）
 hotkey = ""                        # 留空交给 AutoHotkey 接管；也可填如 "Alt+Q" 或 "Alt+Space"

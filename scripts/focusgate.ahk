@@ -5,7 +5,7 @@
 #Requires AutoHotkey v2.0
 
 ; 自动定位打包后的可执行文件（也可改为你放置 exe 的任意固定路径）
-ClearExe := A_ScriptDir "\..\src-tauri\target\release\focusgate.exe"
+ClearExe := A_ScriptDir "\..\src-tauri\target\release\Clear.exe"
 
 !q:: {
     global ClearExe

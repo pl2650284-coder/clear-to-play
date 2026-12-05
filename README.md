@@ -78,7 +78,7 @@ cd src-tauri && cargo test
 npm run tauri build -- --no-bundle
 ```
 
-编译产物位于 `src-tauri\target\release\focusgate.exe`。
+编译产物位于 `src-tauri\target\release\Clear.exe`。
 
 ### 3. AutoHotkey v2 全局快捷键联动
 
@@ -86,7 +86,7 @@ npm run tauri build -- --no-bundle
 
 ```ahk
 !q:: {
-    Run('"你的路径\focusgate.exe" --toggle', , "Hide")
+    Run('"你的路径\Clear.exe" --toggle', , "Hide")
 }
 ```
 
