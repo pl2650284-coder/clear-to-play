@@ -14,3 +14,5 @@ Thumbs.db
 *.log
 .vscode/
 .idea/
+# Personal local shortcut
+启动开发预览.bat
